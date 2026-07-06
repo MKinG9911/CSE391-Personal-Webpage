@@ -1,3 +1,41 @@
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: page-out 0.18s ease both;
+}
+
+::view-transition-new(root) {
+    animation: page-in 0.25s ease both;
+}
+
+@keyframes page-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes page-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     padding: 0;
@@ -5,14 +43,18 @@ body {
     background-color: #e2ebf5;
     color: #222222;
     line-height: 1.6;
+    animation: page-in 0.3s ease;
 }
 
 #wrapper {
-    width: 100%;
+    width: 94%;
     max-width: 1000px;
-    margin: auto;
-    background-color: #ffffff;
-    border: 1px solid #dddddd;
+    margin: 20px auto;
+    background-color: #fafafa;
+    border: 1px solid #cccccc;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
 .header {
@@ -38,37 +80,44 @@ body {
 }
 
 .profile-photo {
-    width: 160px;
+    width: 190px;
     height: 210px;
     border: 1px solid #888888;
+    border-radius: 10px;
     background-color: #eeeeee;
 }
 
 .navigation {
-    padding: 12px;
+    padding: 10px;
     text-align: center;
-    background-color: #0A2947;
+    background-color: #0a2947;
 }
 
 .navigation a {
     color: #ffffff;
     text-decoration: none;
-    margin: 6px 10px;
+    margin: 5px 4px;
     display: inline-block;
-    padding: 5px 8px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .navigation a:hover {
     background-color: #ffffff;
-    color: #0A2947;
+    color: #0a2947;
 }
 
 .section {
+    margin: 18px;
     padding: 20px;
-    border-bottom: 1px solid #dddddd;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
 }
 
 .section h2 {
+    margin-top: 0;
     color: #1f4e79;
     border-bottom: 1px solid #dddddd;
     padding-bottom: 5px;
@@ -88,12 +137,21 @@ a:hover {
 
 .quote {
     background-color: #f1f1f1;
+    border-left: 4px solid #1f4e79;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.table-container {
+    margin: 18px;
+    overflow-x: auto;
+    border-radius: 10px;
 }
 
 .info-table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 15px;
+    background-color: #ffffff;
 }
 
 .info-table caption {
@@ -103,13 +161,13 @@ a:hover {
 
 .info-table th,
 .info-table td {
-    border: 1px solid #000000;
+    border: 1px solid #555555;
     padding: 10px;
     text-align: left;
 }
 
 .info-table th {
-    background-color: #c59696;
+    background-color: #d7e6f3;
 }
 
 .info-table tr:nth-child(even) {
@@ -117,9 +175,8 @@ a:hover {
 }
 
 .info-table tr:hover {
-    background-color: #eeeeee;
+    background-color: #e9f2f9;
 }
-
 
 .image-row {
     display: flex;
@@ -132,36 +189,40 @@ a:hover {
     min-width: 220px;
 }
 
-.local-image {
-    width: 90%;
-    height: 300px;
-    border: 1px solid #888888;
-    background-color: #eeeeee;
-}
-
+.local-image,
 .web-image {
     width: 90%;
     height: 300px;
+    object-fit: contain;
     border: 1px solid #888888;
+    border-radius: 10px;
     background-color: #eeeeee;
 }
 
 form input[type="text"],
-textarea {
+textarea,
+select {
     width: 90%;
     max-width: 500px;
-    padding: 8px;
+    padding: 9px;
     border: 1px solid #888888;
+    border-radius: 6px;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
+button,
 form input[type="submit"],
 form input[type="reset"] {
-    padding: 8px 12px;
-    border: 1px solid #555555;
-    background-color: #f5f5f5;
+    padding: 9px 14px;
+    border: 1px solid #315b7d;
+    border-radius: 7px;
+    background-color: #eaf2f8;
+    color: #173750;
     cursor: pointer;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
+button:hover,
 form input[type="submit"]:hover,
 form input[type="reset"]:hover {
     background-color: #1f4e79;
@@ -169,7 +230,7 @@ form input[type="reset"]:hover {
 }
 
 .back-top {
-    padding: 15px;
+    padding: 15px 20px;
     text-align: right;
 }
 
@@ -181,7 +242,291 @@ form input[type="reset"]:hover {
 }
 
 .simple-page-title {
-    padding: 20px;
+    padding: 25px 20px;
+    text-align: center;
     background-color: #eaf2f8;
     border-bottom: 1px solid #cccccc;
+}
+
+.simple-page-title h1 {
+    margin: 0 0 5px 0;
+    color: #1f4e79;
+}
+
+/* Assignment task links */
+
+.task-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.task-card {
+    flex: 1;
+    min-width: 200px;
+    padding: 15px;
+    background-color: #f5f9fc;
+    border: 1px solid #c8d8e5;
+    border-radius: 10px;
+}
+
+.task-card h3 {
+    margin-top: 0;
+    color: #1f4e79;
+}
+
+/* Common application box */
+
+.app-box {
+    width: 90%;
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 22px;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 12px;
+}
+
+/* Fortune generator */
+
+.home-fortune-section {
+    margin: 18px;
+    padding: 20px;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+}
+
+.home-fortune-section h2 {
+    color: #1f4e79;
+}
+
+.fortune-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.fortune-box {
+    width: 100%;
+    max-width: 550px;
+    min-height: 100px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e8f1f8;
+    color: #173750;
+    border: 3px solid #315b7d;
+    border-radius: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+}
+
+.fortune-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.fortune-buttons button {
+    min-width: 90px;
+    padding: 9px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Blue button */
+
+.fortune-buttons .blue-button {
+    background-color: #2471a3;
+    border: 2px solid #154360;
+    color: #ffffff;
+}
+
+.fortune-buttons .blue-button:hover {
+    background-color: #154360;
+}
+
+/* Green button */
+
+.fortune-buttons .green-button {
+    background-color: #2e8b57;
+    border: 2px solid #145a32;
+    color: #ffffff;
+}
+
+.fortune-buttons .green-button:hover {
+    background-color: #145a32;
+}
+
+/* Purple button */
+
+.fortune-buttons .purple-button {
+    background-color: #7d3c98;
+    border: 2px solid #512e5f;
+    color: #ffffff;
+}
+
+.fortune-buttons .purple-button:hover {
+    background-color: #512e5f;
+}
+
+/* Orange button */
+
+.fortune-buttons .orange-button {
+    background-color: #dc7633;
+    border: 2px solid #873600;
+    color: #ffffff;
+}
+
+.fortune-buttons .orange-button:hover {
+    background-color: #873600;
+}
+
+/* Converter */
+
+.converter-row {
+    margin: 15px 0;
+}
+
+.converter-result {
+    margin-top: 18px;
+    padding: 12px;
+    min-height: 48px;
+    background-color: #f1f6fa;
+    border: 1px solid #c9d8e4;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Stopwatch */
+
+.timer-display {
+    width: 220px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #0a2947;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.timer-buttons button {
+    margin: 5px;
+}
+
+/* To-do list */
+
+.todo-form {
+    margin-bottom: 20px;
+}
+
+.todo-form input[type="text"] {
+    width: 65%;
+}
+
+.todo-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 20px auto;
+    max-width: 650px;
+    text-align: left;
+}
+
+.todo-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+    padding: 10px;
+    background-color: #f4f7fa;
+    border: 1px solid #ccd8e2;
+    border-radius: 8px;
+}
+
+.todo-text {
+    flex: 1;
+    word-break: break-word;
+}
+
+.completed-task {
+    color: #777777;
+    text-decoration: line-through;
+}
+
+.delete-button {
+    background-color: #fbeaea;
+    border-color: #a64040;
+    color: #8a2020;
+}
+
+.delete-button:hover {
+    background-color: #a64040;
+    color: #ffffff;
+}
+
+.message {
+    min-height: 25px;
+    color: #a02020;
+}
+
+@media screen and (max-width: 600px) {
+    #wrapper {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .navigation a {
+        display: block;
+        margin: 5px 0;
+    }
+
+    .section {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .profile-photo {
+        width: 130px;
+        height: 145px;
+    }
+
+    .home-fortune-section {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .fortune-buttons {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .todo-form input[type="text"] {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .todo-list li {
+        flex-wrap: wrap;
+    }
+
+    .local-image,
+    .web-image {
+        width: 100%;
+        height: auto;
+    }
 }

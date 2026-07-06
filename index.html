@@ -36,6 +36,10 @@
             <a href="hobbies.html">Hobbies</a>
             <a href="projects.html">Projects</a>
             <a href="experiences.html">Experiences</a>
+            <a href="fortune.html">Fortune Generator</a>
+            <a href="converter.html">Weight Converter</a>
+            <a href="stopwatch.html">Stopwatch</a>
+            <a href="todo.html">To-Do List</a>
         </div>
 
         <div id="personal-info" class="section">
@@ -192,6 +196,36 @@
             </table>
         </div>
 
+        <div id="assignment-two" class="section">
+            <h2>Some creative tasks</h2>
+
+            <div class="task-links">
+                <div class="task-card">
+                    <h3>Fortune Generator</h3>
+                    <p>Displays a random fortune and allows its style to be changed.</p>
+                    <p><a href="fortune.html">Open Fortune Generator</a></p>
+                </div>
+
+                <div class="task-card">
+                    <h3>Weight Converter</h3>
+                    <p>Converts kilograms to pounds and pounds to kilograms.</p>
+                    <p><a href="converter.html">Open Weight Converter</a></p>
+                </div>
+
+                <div class="task-card">
+                    <h3>Stopwatch</h3>
+                    <p>Counts from 0 to 30 seconds in steps of 3 seconds.</p>
+                    <p><a href="stopwatch.html">Open Stopwatch</a></p>
+                </div>
+
+                <div class="task-card">
+                    <h3>To-Do List</h3>
+                    <p>Add, complete and delete tasks using local storage.</p>
+                    <p><a href="todo.html">Open To-Do List</a></p>
+                </div>
+            </div>
+        </div>
+
         <div id="contact" class="section">
             <h2>Contact Me</h2>
             <form action="mailto:mahtabkhan9911@gmail.com" method="post" enctype="text/plain">
@@ -218,14 +252,44 @@
             <a href="#top">Back to top</a>
         </div>
 
+        <div class="home-fortune-section">
+            <h2>Random Fortune</h2>
+
+            <div class="fortune-layout">
+                <div id="fortune-box" class="fortune-box">
+                    <p id="fortune-text">Your fortune will appear here.</p>
+                </div>
+
+                <div class="fortune-buttons">
+                    <button type="button" id="fortune-style-one" class="blue-button">
+                        Blue
+                    </button>
+
+                    <button type="button" id="fortune-style-two" class="green-button">
+                        Green
+                    </button>
+
+                    <button type="button" id="fortune-style-three" class="purple-button">
+                        Purple
+                    </button>
+
+                    <button type="button" id="fortune-style-four" class="orange-button">
+                        Orange
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
         <div class="footer">
             <p id="page-location"></p>
             <p id="last-modified"></p>
             <p>&copy; 2026 Mahtab Khan. All rights reserved.</p>
         </div>
     </div>
-
+    <script type="text/javascript" src="js/stopwatch.js"></script>
     <script type="text/javascript" src="js/script.js"></script>
+    <script type="text/javascript" src="js/fortune.js"></script>
 </body>
 
 </html>

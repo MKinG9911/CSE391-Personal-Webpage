@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Mahtab Khan - To-Do List</title>
+
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+</head>
+
+<body>
+    <div id="wrapper">
+
+        <div class="simple-page-title">
+            <h1>To-Do List</h1>
+            <p>Add, complete and delete your daily tasks.</p>
+        </div>
+
+        <div class="navigation">
+            <a href="index.html">Portfolio</a>
+            <a href="fortune.html">Fortune Generator</a>
+            <a href="converter.html">Weight Converter</a>
+            <a href="stopwatch.html">Stopwatch</a>
+            <a href="todo.html">To-Do List</a>
+        </div>
+
+        <div class="app-box">
+            <h2>My Tasks</h2>
+
+            <form id="todo-form" class="todo-form" action="#">
+
+                <p>
+                    <label for="task-input">
+                        Enter a new task:
+                    </label>
+                </p>
+
+                <p>
+                    <input type="text" id="task-input" name="task-input" />
+
+                    <button type="submit">
+                        Add Task
+                    </button>
+                </p>
+            </form>
+
+            <p id="todo-message" class="message"></p>
+
+            <ul id="todo-list" class="todo-list">
+            </ul>
+
+            <p>
+                Write whatever you can't remember here, I am with you.
+            </p>
+        </div>
+
+        <div class="footer">
+            <p id="page-location"></p>
+            <p id="last-modified"></p>
+            <p>&copy; 2026 Mahtab Khan. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <script type="text/javascript" src="js/script.js"></script>
+    <script type="text/javascript" src="js/todo.js"></script>
+</body>
+
+</html>
